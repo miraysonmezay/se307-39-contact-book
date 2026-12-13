@@ -1,0 +1,24 @@
+{
+    "1": {
+        "name": "Katniss Everdeen",
+        "phones": [
+            "+905559225555"
+        ],
+        "email": "katniss.everdeen@gmail.com",
+        "groups": [
+            "Friends"
+        ],
+        "birthday": "2000-01-01"
+    },
+    "2": {
+        "name": "Primrose Everdeen",
+        "phones": [
+            "+905559225556"
+        ],
+        "email": "primrose.everdeen@gmail.com",
+        "groups": [
+            "Family"
+        ],
+        "birthday": "2000-01-02"
+    }
+}
