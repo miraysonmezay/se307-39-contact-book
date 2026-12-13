@@ -1,4 +1,7 @@
 from src.storage import load_contacts, save_contacts
+from src.validation import is_valid_email, is_valid_phone
+from src.contacts import add_contact
+
 
 def show_menu():
     print()
@@ -11,6 +14,60 @@ def show_menu():
     print("6. Export")
     print("0. Exit")
 
+
+def split_by_comma(text):
+    """Turn 'a, b,c' into ['a', 'b', 'c'] and skip empty parts."""
+    items = []
+    for part in text.split(","):
+        part = part.strip()
+        if part != "":
+            items.append(part)
+    return items
+
+
+def ask_name():
+    name = input("Name: ").strip()
+    while name == "":
+        print("Name cannot be empty.")
+        name = input("Name: ").strip()
+    return name
+
+
+def ask_phones():
+    while True:
+        phones = split_by_comma(input("Phone number(s), separated by commas: "))
+        if len(phones) == 0:
+            print("Please enter at least one phone number.")
+            continue
+        invalid = []
+        for phone in phones:
+            if not is_valid_phone(phone):
+                invalid.append(phone)
+        if len(invalid) == 0:
+            return phones
+        print("Invalid phone number(s): " + ", ".join(invalid))
+
+
+def ask_email():
+    email = input("E-mail: ").strip() 
+    while not is_valid_email(email):
+        print("Invalid e-mail address. Example: name@panem.test")
+        email = input("E-mail: ").strip()
+    return email
+
+
+def add_contact_menu(contacts):
+    print()
+    print("--- Add contact ---")
+    name = ask_name()
+    phones = ask_phones()
+    email = ask_email()
+    groups = split_by_comma(input("Group(s), separated by commas (optional): "))
+    contact_id = add_contact(contacts, name, phones, email, groups)
+    save_contacts(contacts)
+    print(f"Contact '{name}' added with ID {contact_id}.") 
+
+    
 def main():
     contacts = load_contacts()
     print(f"{len(contacts)} contact(s) loaded.")
@@ -23,7 +80,9 @@ def main():
             save_contacts(contacts)
             print("Contacts saved. Goodbye!")
             break
-        elif choice in ("1", "2", "3", "4", "5", "6"):
+        elif choice == "1":
+            add_contact_menu(contacts)
+        elif choice in ("2", "3", "4", "5", "6"):
             print("This feature is not ready yet.")
         else:
             print("Invalid choice, please enter a number from the menu.")
