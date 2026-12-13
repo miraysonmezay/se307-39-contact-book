@@ -67,7 +67,27 @@ def add_contact_menu(contacts):
     save_contacts(contacts)
     print(f"Contact '{name}' added with ID {contact_id}.") 
 
-    
+
+def print_contact(contact_id, contact):
+    print(f"[{contact_id}] {contact['name']}")
+    print(f"    Phones:     {', '.join(contact['phones'])}")
+    print(f"    E-mail:     {contact['email']}")
+    if len(contact["groups"]) > 0:
+        print(f"    Groups: {', '.join(contact['groups'])}")
+    if contact["birthday"] != "":
+        print(f"    Birthday: {contact['birthday']}")
+
+
+def list_contacts_menu(contacts):
+    print()
+    print("--- All contacts ---")
+    if len(contacts) == 0:
+        print("No contacts yet.")
+        return
+    for contact_id, contact in contacts.items():
+        print_contact(contact_id, contact)
+
+
 def main():
     contacts = load_contacts()
     print(f"{len(contacts)} contact(s) loaded.")
@@ -82,7 +102,9 @@ def main():
             break
         elif choice == "1":
             add_contact_menu(contacts)
-        elif choice in ("2", "3", "4", "5", "6"):
+        elif choice == "2":
+            list_contacts_menu(contacts)
+        elif choice in ("3", "4", "5", "6"):
             print("This feature is not ready yet.")
         else:
             print("Invalid choice, please enter a number from the menu.")
