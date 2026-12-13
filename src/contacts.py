@@ -18,3 +18,31 @@ def add_contact(contacts, name, phones,email, groups, birthday=""):
         "birthday": birthday,
     }
     return contact_id
+
+
+def contact_matches(contact, query, field):
+    """Check if the chosen field (or every field) of a contact contains the query."""
+    texts = []
+    if field == "name" or field == "all":
+        texts.append(contact["name"])
+    if field == "phone" or field == "all":
+              texts.extend(contact["phones"])
+    if field == "email" or field == "all":
+            texts.append(contact["email"])
+    if field == "group" or field == "all":
+              texts.extend(contact["groups"])
+
+    for text in texts:
+         if query in text.lower():
+              return True
+    return False
+
+
+def search_contacts(contacts, query, field="all"):
+     """Return a dictionary with the contacts that match the query."""
+     query = query.strip().lower()
+     results = {}
+     for contact_id, contact in contacts.items():
+        if contact_matches(contact, query, field):
+            results[contact_id] = contact 
+     return results
