@@ -1,6 +1,6 @@
 from src.storage import load_contacts, save_contacts
 from src.validation import is_valid_email, is_valid_phone
-from src.contacts import add_contact, search_contacts, update_contact
+from src.contacts import add_contact, search_contacts, update_contact, delete_contact
 
 
 def show_menu():
@@ -162,6 +162,32 @@ def edit_contact_menu(contacts):
         print("The contact could not be updated")
 
 
+def delete_contact_menu(contacts):
+    print()
+    print("--- Delete contact ---")
+    contact_id = input("ID of the contact to delete (press Enter to cancel): ").strip()
+    if contact_id == "":
+        print("Cancelled.")
+        return
+    if contact_id not in contacts:
+        print(f"There is no contact with ID {contact_id}.")
+        return
+
+    name = contacts[contact_id]["name"]
+    print_contact(contact_id, contacts[contact_id])
+    answer = input("Are you sure you want to delete this contact? (y/n): ").strip().lower()
+    if answer != "y" and answer != "yes":
+        print("Cancelled. the contact was not deleted.")
+        return
+
+
+    if delete_contact(contacts, contact_id):
+        save_contacts(contacts)
+        print(f"Contact '{name}' deleted.")
+    else:
+        print("The Contact could not be deleted.")
+
+
 def main():
     contacts = load_contacts()
     print(f"{len(contacts)} contact(s) loaded.")
@@ -181,8 +207,10 @@ def main():
         elif choice == "3":
             search_menu(contacts)
         elif choice == "4":
-            edit_contact_menu(contacts) 
-        elif choice in ("5", "6"):
+            edit_contact_menu(contacts)
+        elif choice == "5":
+            delete_contact_menu(contacts) 
+        elif choice == "6":
             print("This feature is not ready yet.")
         else:
             print("Invalid choice, please enter a number from the menu.")
