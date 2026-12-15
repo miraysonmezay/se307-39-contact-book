@@ -3,7 +3,7 @@ import os
 
 
 from src.contacts import add_contact
-from src.export import export_to_csv
+from src.export import export_to_csv, export_to_vcard, contact_to_vcard, split_name
 
 TEST_FILE = os.path.join("tests", "export_test.csv")
 
@@ -34,6 +34,44 @@ assert export_to_csv({}, TEST_FILE) == 0
 
 # Clean up
 os.remove(TEST_FILE)
+
+
+# --- vCard ---
+
+
+# Split a name into family name and given name
+assert split_name("Katniss Everdeen") == ("Everdeen", "Katniss")
+assert split_name("Haymitch") == ("", "Haymitch")
+
+
+# One contact with two phones and two groups
+card = contact_to_vcard(contacts["2"])
+assert card.startswith("BEGIN:VCARD\r\n")
+assert card.endswith("END:VCARD\r\n")
+assert "N:Hawthorne;Gale;;;" in card
+assert "FN:Gale Hawthorne" in card
+assert card.count("TEL;TYPE=CELL:") == 2
+assert "EMAIL;TYPE=INTERNET:gale@district12.test" in card
+assert "CATEGORIES:Friends,Hunters" in card
+assert "BDAY" not in card
+
+# A one-word name with a birthday and no groups 
+haymitch = {"name": "Haymitch", "phones": ["0555 000 00 05"], 
+            "email": "haymitch@district12.test", "groups": [], "birthday": "1970-05-05"}
+card = contact_to_vcard(haymitch)
+assert "N:;Haymitch;;;" in card
+assert "BDAY:1970-05-05" in card
+assert "CATEGORIES" not in card
+
+
+# Write a .vcf file with all contacts
+VCF_FILE = os.path.join("tests", "export_test.vcf")
+assert export_to_vcard(contacts, VCF_FILE) == 2
+with open(VCF_FILE, "r", encoding="utf-8", newline="") as file:
+    text = file.read()
+assert text.count("BEGIN:VCARD") == 2
+assert text.count("END:VCARD") == 2
+os.remove(VCF_FILE)
 
 
 print("All export tests passed!")
