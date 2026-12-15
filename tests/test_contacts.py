@@ -1,4 +1,4 @@
-from src.contacts import next_id, add_contact, search_contacts
+from src.contacts import next_id, add_contact, search_contacts, update_contact
 
 # Build a small test contact book with add_contact
 contacts = {}
@@ -24,5 +24,17 @@ assert list(search_contacts(contacts, "hunt", "group").keys()) == ["3"]   # part
 
 # No result
 assert search_contacts(contacts, "haymitch") == {}
+
+#Update an existing contact
+assert update_contact(contacts, "3", "Gale H.", ["0555 000 00 09"], "gale@panem.test", ["Hunters"]) == True
+assert contacts["3"]["name"] == "Gale H."
+assert contacts["3"]["phones"] == ["0555 000 00 09"]
+assert contacts["3"]["groups"] == ["Hunters"]
+assert list(search_contacts(contacts, "gale h.").keys()) == ["3"]
+
+# Update a contact that does not exist
+assert update_contact(contacts, "99", "Nobody", ["0555 000 00 99"], "nobody@panem.test", []) == False
+assert len(contacts) == 3
+
 
 print("All contact tests passed!")
