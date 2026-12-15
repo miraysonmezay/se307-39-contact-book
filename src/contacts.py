@@ -7,7 +7,7 @@ def next_id(contacts):
     return str(biggest + 1)
 
 
-def add_contact(contacts, name, phones,email, groups, birthday=""):
+def add_contact(contacts, name, phones, email, groups, birthday=""):
     """Add a new contact to the dictionary and return its ID."""
     contact_id = next_id(contacts)
     contacts[contact_id] = {
@@ -26,45 +26,45 @@ def contact_matches(contact, query, field):
     if field == "name" or field == "all":
         texts.append(contact["name"])
     if field == "phone" or field == "all":
-              texts.extend(contact["phones"])
+        texts.extend(contact["phones"])
     if field == "email" or field == "all":
-            texts.append(contact["email"])
+        texts.append(contact["email"])
     if field == "group" or field == "all":
-              texts.extend(contact["groups"])
+        texts.extend(contact["groups"])
 
     for text in texts:
-         if query in text.lower():
-              return True
+        if query in text.lower():
+            return True
     return False
 
 
 def search_contacts(contacts, query, field="all"):
-     """Return a dictionary with the contacts that match the query."""
-     query = query.strip().lower()
-     results = {}
-     for contact_id, contact in contacts.items():
+    """Return a dictionary with the contacts that match the query."""
+    query = query.strip().lower()
+    results = {}
+    for contact_id, contact in contacts.items():
         if contact_matches(contact, query, field):
-            results[contact_id] = contact 
-     return results
+            results[contact_id] = contact
+    return results
 
 
 def update_contact(contacts, contact_id, name, phones, email, groups):
-     """Change the details of an existing contact.
-     Return True if it worked, False if there is no contact with this ID."""
-     if contact_id not in contacts:
-          return False
-     contact = contacts[contact_id]
-     contact["name"] = name
-     contact["phones"] = phones  
-     contact["email"] = email  
-     contact["groups"] = groups
-     return True
+    """Change the details of an existing contact.
+    Return True if it worked, False if there is no contact with this ID."""
+    if contact_id not in contacts:
+        return False
+    contact = contacts[contact_id]
+    contact["name"] = name
+    contact["phones"] = phones
+    contact["email"] = email
+    contact["groups"] = groups
+    return True
 
 
 def delete_contact(contacts, contact_id):
-     """Remove a contact.
-     Return True if it was deleted, False if there is no contact with this ID."""
-     if contact_id not in contacts:
-          return False 
-     del contacts[contact_id]
-     return True
+    """Remove a contact.
+    Return True if it was deleted, False if there is no contact with this ID."""
+    if contact_id not in contacts:
+        return False
+    del contacts[contact_id]
+    return True
