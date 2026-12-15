@@ -3,7 +3,7 @@ import os
 from src.storage import load_contacts, save_contacts
 from src.validation import is_valid_email, is_valid_phone
 from src.contacts import add_contact, search_contacts, update_contact, delete_contact
-from src.export import export_to_csv
+from src.export import export_to_csv, export_to_vcard
 
 def show_menu():
     print()
@@ -192,25 +192,40 @@ def delete_contact_menu(contacts):
 
 def export_menu(contacts):
     print()
-    print("--- Export to CSV ---")
+    print("--- Export ---")
     if len(contacts) == 0:
         print("There are no contacts to export.")
         return
-    file_name = input("File name (press Enter for contacts.csv: )").strip()
+    print("1. CSV (for excel)")
+    print("2. vCard (for phones and e-mail programs)")
+    file_format = input("Format (press Enter for CSV): ").strip()
+    if file_format == "" or file_format == "1":
+        extension = ".csv"
+    elif file_format == "2":
+        extension = ".vcf"
+    else:
+        print("Invalid choice.")
+        return
+
+
+    file_name = input(f"File name (press Enter for contacts{extension}): ").strip()
     if file_name == "":
-        file_name = "contacts.csv"
-    if not file_name.lower().endswith(".csv"):
-        file_name = file_name + ".csv"
+        file_name = "contacts" + extension
+    if not file_name.lower().endswith(extension):
+        file_name = file_name + extension
     path = os.path.join("exports", file_name)
 
 
     try:
-        count = export_to_csv(contacts, path)
+        if extension == ".csv":
+            count = export_to_csv(contacts, path)
+        else:
+            count = export_to_vcard(contacts, path)
     except PermissionError:
-        print(f"Could not write {path}. Is the file open in another program, like Excel?")
+        print(f"Coud not write {path}. Is the file open in another program?")
         return
-    print(f"{count} contact(s) exported to {path}")
-                                                                          
+    print(f"{count} contact(s) exported to {path}")               
+
 
 def main():
     contacts = load_contacts()
