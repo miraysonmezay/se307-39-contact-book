@@ -1,7 +1,9 @@
+import os
+
 from src.storage import load_contacts, save_contacts
 from src.validation import is_valid_email, is_valid_phone
 from src.contacts import add_contact, search_contacts, update_contact, delete_contact
-
+from src.export import export_to_csv
 
 def show_menu():
     print()
@@ -188,6 +190,28 @@ def delete_contact_menu(contacts):
         print("The Contact could not be deleted.")
 
 
+def export_menu(contacts):
+    print()
+    print("--- Export to CSV ---")
+    if len(contacts) == 0:
+        print("There are no contacts to export.")
+        return
+    file_name = input("File name (press enter for contacts.csv: )").strip()
+    if file_name == "":
+        file_name = "contacts.csv"
+    if not file_name.lower().endswith(".csv"):
+        file_name = file_name + ".csv"
+    path = os.path.join("exports", file_name)
+
+
+    try:
+        count = export_to_csv(contacts, path)
+    except PermissionError:
+        print(f"Could not write {path}. Is the file open in another program, like Excel?")
+        return
+    print(f"{count} contact(s) exported to {path}")
+                                                                          
+
 def main():
     contacts = load_contacts()
     print(f"{len(contacts)} contact(s) loaded.")
@@ -211,7 +235,7 @@ def main():
         elif choice == "5":
             delete_contact_menu(contacts) 
         elif choice == "6":
-            print("This feature is not ready yet.")
+            export_menu(contacts)
         else:
             print("Invalid choice, please enter a number from the menu.")
 
