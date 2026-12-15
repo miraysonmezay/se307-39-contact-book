@@ -1,6 +1,6 @@
 from src.storage import load_contacts, save_contacts
 from src.validation import is_valid_email, is_valid_phone
-from src.contacts import add_contact, search_contacts
+from src.contacts import add_contact, search_contacts, update_contact
 
 
 def show_menu():
@@ -25,11 +25,18 @@ def split_by_comma(text):
     return items
 
 
-def ask_phones():
+def ask_phones(current=None):
+    """Ask for phone numbers. when editing, Enter keeps the current numbers."""
+    prompt = "Phone number(s), separated by commas"
+    if current is not None:
+        prompt = prompt + f" [{', '.join(current)}]"
+    prompt = prompt + ": "
     while True:
-        phones = split_by_comma(input("Phone number(s), separated by commas: "))
+        phones = split_by_comma(input(prompt))
         if len(phones) == 0:
-            print("Please enter at least one phone number.")
+            if current is not None:
+                return current
+            print("Please enter at leasat one phone number.")
             continue
         invalid = []
         for phone in phones:
@@ -37,15 +44,21 @@ def ask_phones():
                 invalid.append(phone)
         if len(invalid) == 0:
             return phones
-        print("Invalid phone number(s): " + ", ".join(invalid))
+        print("Invalid phone number(s): " + ",  ".join(invalid))
 
 
-def ask_email():
-    email = input("E-mail: ").strip() 
-    while not is_valid_email(email):
+def ask_email(current=None):
+    """Ask for e-mail address. When editing, Enter keeps the current one."""
+    prompt = "E-mail: "
+    if current is not None:
+        prompt = f"E-mail [{current}]: "
+    while True:
+        email = input(prompt).strip()
+        if email == "" and current is not None:
+            return current
+        if is_valid_email(email):
+            return email
         print("Invalid e-mail address. Example: name@panem.test")
-        email = input("E-mail: ").strip()
-    return email
 
 
 def add_contact_menu(contacts):
@@ -116,6 +129,39 @@ def search_menu(contacts):
         print_contact(contact_id, contact)
 
 
+def edit_contact_menu(contacts):
+    print()
+    print("--- Edit contact ---")
+    contact_id = input("ID of the contact to edit (press Enter to cancel): ").strip()
+    if contact_id == "":
+        print("Cancelled")
+        return
+    if contact_id not in contacts:
+        print(f"There is no contact with ID {contact_id}.")
+        return
+
+    contact = contacts[contact_id]
+    print_contact(contact_id, contact)
+    print("Type a new value, or press Enter to keep the value in [brackets].")
+
+    name = input(f"Name [{contact['name']}]: ").strip()
+    if name == "":
+        name = contact["name"]
+    phones = ask_phones(contact["phones"])
+    email = ask_email(contact["email"])
+    groups_text = input(f"Group(s) [{', '.join(contact['groups'])}]: ").strip()
+    if groups_text == "":
+        groups = contact["groups"]
+    else:
+        groups = split_by_comma(groups_text)
+
+    if update_contact(contacts, contact_id, name, phones, email, groups):
+        save_contacts(contacts)
+        print(f"Contact {contact_id} updated.")
+    else:
+        print("The contact could not be updated")
+
+
 def main():
     contacts = load_contacts()
     print(f"{len(contacts)} contact(s) loaded.")
@@ -134,7 +180,9 @@ def main():
             list_contacts_menu(contacts)
         elif choice == "3":
             search_menu(contacts)
-        elif choice in ("4", "5", "6"):
+        elif choice == "4":
+            edit_contact_menu(contacts) 
+        elif choice in ("5", "6"):
             print("This feature is not ready yet.")
         else:
             print("Invalid choice, please enter a number from the menu.")
