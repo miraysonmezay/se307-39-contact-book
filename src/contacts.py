@@ -59,3 +59,12 @@ def update_contact(contacts, contact_id, name, phones, email, groups):
      contact["email"] = email  
      contact["groups"] = groups
      return True
+
+
+def delete_contact(contacts, contact_id):
+     """Remove a contact.
+     Return True if it was deleted, False if there is no contact with this ID."""
+     if contact_id not in contacts:
+          return False 
+     del contacts[contact_id]
+     return True
