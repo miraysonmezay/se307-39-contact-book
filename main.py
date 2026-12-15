@@ -28,7 +28,7 @@ def split_by_comma(text):
 
 
 def ask_phones(current=None):
-    """Ask for phone numbers. when editing, Enter keeps the current numbers."""
+    """Ask for phone numbers. When editing, Enter keeps the current numbers."""
     prompt = "Phone number(s), separated by commas"
     if current is not None:
         prompt = prompt + f" [{', '.join(current)}]"
@@ -38,7 +38,7 @@ def ask_phones(current=None):
         if len(phones) == 0:
             if current is not None:
                 return current
-            print("Please enter at leasat one phone number.")
+            print("Please enter at least one phone number.")
             continue
         invalid = []
         for phone in phones:
@@ -46,7 +46,7 @@ def ask_phones(current=None):
                 invalid.append(phone)
         if len(invalid) == 0:
             return phones
-        print("Invalid phone number(s): " + ",  ".join(invalid))
+        print("Invalid phone number(s): " + ", ".join(invalid))
 
 
 def ask_email(current=None):
@@ -68,7 +68,7 @@ def add_contact_menu(contacts):
     print("--- Add contact --- (leave the name empty to cancel)")
     name = input("Name: ").strip()
     if name == "":
-        print("Cancelled.No contact was added.")
+        print("Cancelled. No contact was added.")
         return
     phones = ask_phones()
     email = ask_email()
@@ -179,7 +179,7 @@ def delete_contact_menu(contacts):
     print_contact(contact_id, contacts[contact_id])
     answer = input("Are you sure you want to delete this contact? (y/n): ").strip().lower()
     if answer != "y" and answer != "yes":
-        print("Cancelled. the contact was not deleted.")
+        print("Cancelled. The contact was not deleted.")
         return
 
 
@@ -187,7 +187,7 @@ def delete_contact_menu(contacts):
         save_contacts(contacts)
         print(f"Contact '{name}' deleted.")
     else:
-        print("The Contact could not be deleted.")
+        print("The contact could not be deleted.")
 
 
 def export_menu(contacts):
@@ -196,7 +196,7 @@ def export_menu(contacts):
     if len(contacts) == 0:
         print("There are no contacts to export.")
         return
-    file_name = input("File name (press enter for contacts.csv: )").strip()
+    file_name = input("File name (press Enter for contacts.csv: )").strip()
     if file_name == "":
         file_name = "contacts.csv"
     if not file_name.lower().endswith(".csv"):
