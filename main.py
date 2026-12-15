@@ -1,6 +1,6 @@
 from src.storage import load_contacts, save_contacts
 from src.validation import is_valid_email, is_valid_phone
-from src.contacts import add_contact
+from src.contacts import add_contact, search_contacts
 
 
 def show_menu():
@@ -88,6 +88,39 @@ def list_contacts_menu(contacts):
         print_contact(contact_id, contact)
 
 
+def search_menu(contacts):
+    print()
+    print("--- Search ---")
+    print("Where do you want to search?")
+    print("1. All fields")
+    print("2. Name")
+    print("3. Phone")
+    print("4. E-mail")
+    print("5. Group")
+    fields = {"1": "all", "2": "name", "3": "phone", "4": "email", "5": "group"}
+    field_choice = input("Your choice (press Enter for all fields): ").strip()
+    if field_choice == "":
+        field_choice = "1"
+    if field_choice not in fields:
+        print("Invalid choice.")
+        return
+
+
+    query = input("Search for: ").strip()
+    if query == "":
+        print("Search text cannot be empty.")
+        return
+
+
+    results = search_contacts(contacts, query, fields[field_choice])
+    if len(results) == 0:
+        print(f"No contacts found for '{query}'.")
+        return
+    print(f"{len(results)} contact(s) found:")
+    for contact_id, contact in results.items():
+        print_contact(contact_id, contact)
+
+
 def main():
     contacts = load_contacts()
     print(f"{len(contacts)} contact(s) loaded.")
@@ -104,7 +137,9 @@ def main():
             add_contact_menu(contacts)
         elif choice == "2":
             list_contacts_menu(contacts)
-        elif choice in ("3", "4", "5", "6"):
+        elif choice == "3":
+            search_menu(contacts)
+        elif choice in ("4", "5", "6"):
             print("This feature is not ready yet.")
         else:
             print("Invalid choice, please enter a number from the menu.")
