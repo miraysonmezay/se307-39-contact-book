@@ -1,24 +1,30 @@
 {
     "1": {
         "name": "Katniss Everdeen",
-        "phones": [
-            "+905559225555"
-        ],
-        "email": "katniss.everdeen@gmail.com",
-        "groups": [
-            "Friends"
-        ],
+        "phones": ["+905550000001"],
+        "email": "katniss.everdeen@panem.test",
+        "groups": ["Friends"],
         "birthday": "2000-01-01"
     },
     "2": {
         "name": "Primrose Everdeen",
-        "phones": [
-            "+905559225556"
-        ],
-        "email": "primrose.everdeen@gmail.com",
-        "groups": [
-            "Family"
-        ],
+        "phones": ["+905550000002"],
+        "email": "primrose.everdeen@panem.test",
+        "groups": ["Family"],
         "birthday": "2000-01-02"
+    },
+    "3": {
+        "name": "Gale Hawthorne",
+        "phones": ["+905550000003", "0555 000 00 13"],
+        "email": "gale.hawthorne@district12.test",
+        "groups": ["Family", "Hunters"],
+        "birthday": ""
+    },
+     "4": {
+        "name": "Haymitch Abernathy",
+        "phones": ["+905550000004"],
+        "email": "haymitch.abernathy@district12.test",
+        "groups": ["Mentors"],
+        "birthday": ""
     }
 }
