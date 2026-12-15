@@ -46,3 +46,16 @@ def search_contacts(contacts, query, field="all"):
         if contact_matches(contact, query, field):
             results[contact_id] = contact 
      return results
+
+
+def update_contact(contacts, contact_id, name, phones, email, groups):
+     """Change the details of an existing contact.
+     Return True if it worked, False if there is no contact with this ID."""
+     if contact_id not in contacts:
+          return False
+     contact = contacts[contact_id]
+     contact["name"] = name
+     contact["phones"] = phones  
+     contact["email"] = email  
+     contact["groups"] = groups
+     return True
