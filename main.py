@@ -25,14 +25,6 @@ def split_by_comma(text):
     return items
 
 
-def ask_name():
-    name = input("Name: ").strip()
-    while name == "":
-        print("Name cannot be empty.")
-        name = input("Name: ").strip()
-    return name
-
-
 def ask_phones():
     while True:
         phones = split_by_comma(input("Phone number(s), separated by commas: "))
@@ -58,8 +50,11 @@ def ask_email():
 
 def add_contact_menu(contacts):
     print()
-    print("--- Add contact ---")
-    name = ask_name()
+    print("--- Add contact --- (leave the name empty to cancel)")
+    name = input("Name: ").strip()
+    if name == "":
+        print("Cancelled.No contact was added.")
+        return
     phones = ask_phones()
     email = ask_email()
     groups = split_by_comma(input("Group(s), separated by commas (optional): "))
