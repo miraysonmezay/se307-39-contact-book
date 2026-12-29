@@ -37,6 +37,8 @@ def contact_matches(contact, query, field):
         texts.append(contact["email"])
     if field == "group" or field == "all":
         texts.extend(contact["groups"])
+    if field == "birthday" or field == "all":
+        texts.append(contact["birthday"])
 
     # "in" also finds part of a word, for example "ever" in "everdeen"
     for text in texts:

@@ -116,8 +116,9 @@ def search_menu(contacts):
     print("3. Phone")
     print("4. E-mail")
     print("5. Group")
+    print("6. Birthday")
     # Turn the menu number into the field name that search_contacts expects
-    fields = {"1": "all", "2": "name", "3": "phone", "4": "email", "5": "group"}
+    fields = {"1": "all", "2": "name", "3": "phone", "4": "email", "5": "group", "6": "birthday"}
     field_choice = input("Your choice (press Enter for all fields): ").strip()
     if field_choice == "":
         field_choice = "1"
@@ -224,6 +225,11 @@ def export_menu(contacts):
         file_name = "contacts" + extension
     if not file_name.lower().endswith(extension):
         file_name = file_name + extension
+    # Windows does not allow these characters in a file name
+    for char in '\\/:*?"<>|':
+        if char in file_name:
+            print(f"The file name cannot contain {char}")
+            return
     path = os.path.join("exports", file_name)
 
     # Windows does not let us write a file that is open in Excel
