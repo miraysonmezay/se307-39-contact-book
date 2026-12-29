@@ -1,3 +1,5 @@
+"""Contact Book with Search: the console menu. Run this file to start the program."""
+
 import os
 
 from src.storage import load_contacts, save_contacts
@@ -5,7 +7,9 @@ from src.validation import is_valid_email, is_valid_phone
 from src.contacts import add_contact, search_contacts, update_contact, delete_contact
 from src.export import export_to_csv, export_to_vcard
 
+
 def show_menu():
+    """Print the main menu."""
     print()
     print("=== Contact Book ===")
     print("1. Add contact")
@@ -64,6 +68,7 @@ def ask_email(current=None):
 
 
 def add_contact_menu(contacts):
+    """Ask for the details of a new contact, add it and save the file."""
     print()
     print("--- Add contact --- (leave the name empty to cancel)")
     name = input("Name: ").strip()
@@ -74,11 +79,13 @@ def add_contact_menu(contacts):
     email = ask_email()
     groups = split_by_comma(input("Group(s), separated by commas (optional): "))
     contact_id = add_contact(contacts, name, phones, email, groups)
+    # Save right away, so the new contact is not lost if the program stops
     save_contacts(contacts)
-    print(f"Contact '{name}' added with ID {contact_id}.") 
+    print(f"Contact '{name}' added with ID {contact_id}.")
 
 
 def print_contact(contact_id, contact):
+    """Print one contact in a readable format."""
     print(f"[{contact_id}] {contact['name']}")
     print(f"    Phones:     {', '.join(contact['phones'])}")
     print(f"    E-mail:     {contact['email']}")
@@ -89,6 +96,7 @@ def print_contact(contact_id, contact):
 
 
 def list_contacts_menu(contacts):
+    """Print every contact in the contact book."""
     print()
     print("--- All contacts ---")
     if len(contacts) == 0:
@@ -99,6 +107,7 @@ def list_contacts_menu(contacts):
 
 
 def search_menu(contacts):
+    """Ask where and what to search, then print the matching contacts."""
     print()
     print("--- Search ---")
     print("Where do you want to search?")
@@ -107,6 +116,7 @@ def search_menu(contacts):
     print("3. Phone")
     print("4. E-mail")
     print("5. Group")
+    # Turn the menu number into the field name that search_contacts expects
     fields = {"1": "all", "2": "name", "3": "phone", "4": "email", "5": "group"}
     field_choice = input("Your choice (press Enter for all fields): ").strip()
     if field_choice == "":
@@ -115,12 +125,10 @@ def search_menu(contacts):
         print("Invalid choice.")
         return
 
-
     query = input("Search for: ").strip()
     if query == "":
         print("Search text cannot be empty.")
         return
-
 
     results = search_contacts(contacts, query, fields[field_choice])
     if len(results) == 0:
@@ -132,11 +140,12 @@ def search_menu(contacts):
 
 
 def edit_contact_menu(contacts):
+    """Ask for a contact ID and let the user change its details."""
     print()
     print("--- Edit contact ---")
     contact_id = input("ID of the contact to edit (press Enter to cancel): ").strip()
     if contact_id == "":
-        print("Cancelled")
+        print("Cancelled.")
         return
     if contact_id not in contacts:
         print(f"There is no contact with ID {contact_id}.")
@@ -146,6 +155,7 @@ def edit_contact_menu(contacts):
     print_contact(contact_id, contact)
     print("Type a new value, or press Enter to keep the value in [brackets].")
 
+    # For every value, pressing Enter keeps the current one
     name = input(f"Name [{contact['name']}]: ").strip()
     if name == "":
         name = contact["name"]
@@ -161,10 +171,11 @@ def edit_contact_menu(contacts):
         save_contacts(contacts)
         print(f"Contact {contact_id} updated.")
     else:
-        print("The contact could not be updated")
+        print("The contact could not be updated.")
 
 
 def delete_contact_menu(contacts):
+    """Ask for a contact ID and delete that contact after a confirmation."""
     print()
     print("--- Delete contact ---")
     contact_id = input("ID of the contact to delete (press Enter to cancel): ").strip()
@@ -175,13 +186,13 @@ def delete_contact_menu(contacts):
         print(f"There is no contact with ID {contact_id}.")
         return
 
+    # Remember the name now, because the contact will be gone after deleting
     name = contacts[contact_id]["name"]
     print_contact(contact_id, contacts[contact_id])
     answer = input("Are you sure you want to delete this contact? (y/n): ").strip().lower()
     if answer != "y" and answer != "yes":
         print("Cancelled. The contact was not deleted.")
         return
-
 
     if delete_contact(contacts, contact_id):
         save_contacts(contacts)
@@ -191,12 +202,13 @@ def delete_contact_menu(contacts):
 
 
 def export_menu(contacts):
+    """Ask for a format and a file name, then export all contacts."""
     print()
     print("--- Export ---")
     if len(contacts) == 0:
         print("There are no contacts to export.")
         return
-    print("1. CSV (for excel)")
+    print("1. CSV (for Excel)")
     print("2. vCard (for phones and e-mail programs)")
     file_format = input("Format (press Enter for CSV): ").strip()
     if file_format == "" or file_format == "1":
@@ -207,7 +219,6 @@ def export_menu(contacts):
         print("Invalid choice.")
         return
 
-
     file_name = input(f"File name (press Enter for contacts{extension}): ").strip()
     if file_name == "":
         file_name = "contacts" + extension
@@ -215,19 +226,20 @@ def export_menu(contacts):
         file_name = file_name + extension
     path = os.path.join("exports", file_name)
 
-
+    # Windows does not let us write a file that is open in Excel
     try:
         if extension == ".csv":
             count = export_to_csv(contacts, path)
         else:
             count = export_to_vcard(contacts, path)
     except PermissionError:
-        print(f"Coud not write {path}. Is the file open in another program?")
+        print(f"Could not write {path}. Is the file open in another program?")
         return
-    print(f"{count} contact(s) exported to {path}")               
+    print(f"{count} contact(s) exported to {path}")
 
 
 def main():
+    """Load the contacts and show the menu until the user chooses 0."""
     contacts = load_contacts()
     print(f"{len(contacts)} contact(s) loaded.")
 
@@ -236,6 +248,7 @@ def main():
         choice = input("Your choice: ").strip()
 
         if choice == "0":
+            # Save and stop the program
             save_contacts(contacts)
             print("Contacts saved. Goodbye!")
             break
@@ -248,7 +261,7 @@ def main():
         elif choice == "4":
             edit_contact_menu(contacts)
         elif choice == "5":
-            delete_contact_menu(contacts) 
+            delete_contact_menu(contacts)
         elif choice == "6":
             export_menu(contacts)
         else:
