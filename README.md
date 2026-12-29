@@ -22,7 +22,7 @@ Features:
 - **Add** a contact. E-mail addresses and phone numbers are checked with string methods
   (`strip`, `count`, `split`, `replace`, `isdigit`, ...). Leaving the name empty cancels.
 - **List** all contacts.
-- **Search by any field**: in all fields at once, or only in name, phone, e-mail or group.
+- **Search by any field**: in all fields at once, or only in name, phone, e-mail, group or birthday.
   The search is not case sensitive and also finds part of a word (`ever` finds *Everdeen*).
 - **Edit** a contact. Every value is shown in [brackets]; pressing Enter keeps it.
 - **Delete** a contact after a confirmation question.
@@ -71,6 +71,7 @@ Where do you want to search?
 3. Phone
 4. E-mail
 5. Group
+6. Birthday
 Your choice (press Enter for all fields):
 Search for: ever
 2 contact(s) found:
@@ -192,8 +193,7 @@ groups are lists because one contact can have several of them.
 
 ## Limitations
 
-- A birthday cannot be entered or changed in the menu; it can only be written in the JSON file.
-- When editing, it is not possible to remove all groups of a contact, because Enter keeps them.
+- When editing, Enter keeps the groups. To remove all groups, type a single comma.- When editing, it is not possible to remove all groups of a contact, because Enter keeps them.
 - Phone search depends on how the number was typed: `05550000013` does not find `0555 000 00 13`.
 - Excel shows a single phone number as a number (`9.06E+11`). The CSV file itself is correct.
 - If the JSON file is damaged, the program stops with an error.
@@ -203,7 +203,7 @@ groups are lists because one contact can have several of them.
 
 | Member | Contribution | Main files / parts |
 |---|---|---|
-| Miray Sönmezay (@miraysonmezay) | Whole project: code, tests, README and video | All files |
+| Miray Sönmezay (@miraysonmezay) | Whole project: code, tests, README and video | All files | (with the AI help listed below)
 
 This is an individual project; every commit was made from my own GitHub account.
 
@@ -212,5 +212,5 @@ This is an individual project; every commit was made from my own GitHub account.
 | What | Used for | Where |
 |---|---|---|
 | Python standard library: `json`, `os`, `csv` | Saving and loading contacts, file paths, CSV export | `src/storage.py`, `src/export.py`, `main.py` |
-| Claude (AI assistant by Anthropic) | Step-by-step guidance; suggesting the program structure and the code for each step; explaining Python concepts; reviewing my code and finding bugs; writing most comments and docstrings; drafting this README | All files. I typed the program code myself following the suggested code, then ran, tested and debugged it. |
+| Claude (AI assistant by Anthropic) | Suggesting the program structure and code, explaining Python concepts, reviewing the code, and helping with comments, this README and the video plan | All files. I typed the code myself, ran and tested it, fixed the errors, and made the final decisions. |
 | autopep8 | Formatting the code | `src/contacts.py` |
