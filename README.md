@@ -193,7 +193,8 @@ groups are lists because one contact can have several of them.
 
 ## Limitations
 
-- When editing, Enter keeps the groups. To remove all groups, type a single comma.- When editing, it is not possible to remove all groups of a contact, because Enter keeps them.
+- A birthday cannot be entered or changed in the menu; it can only be written in the JSON file.
+- When editing, Enter keeps the groups. To remove all groups, type a single comma.
 - Phone search depends on how the number was typed: `05550000013` does not find `0555 000 00 13`.
 - Excel shows a single phone number as a number (`9.06E+11`). The CSV file itself is correct.
 - If the JSON file is damaged, the program stops with an error.
@@ -203,7 +204,7 @@ groups are lists because one contact can have several of them.
 
 | Member | Contribution | Main files / parts |
 |---|---|---|
-| Miray Sönmezay (@miraysonmezay) | Whole project: code, tests, README and video | All files | (with the AI help listed below)
+| Miray Sönmezay (@miraysonmezay) | Whole project: code, tests, README and video | All files |
 
 This is an individual project; every commit was made from my own GitHub account.
 
