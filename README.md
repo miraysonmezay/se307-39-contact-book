@@ -2,7 +2,7 @@
 
 **Course:** SE307 Programming with Python · Fall 2026–27  
 **Topic code:** SE307-39 · **Working as:** Individual  
-**Presentation video:** VIDEO_LINK
+**Presentation video:** https://drive.google.com/file/d/1nmDHrtYpu-IBer4Gy1LsCyLk4ccWxle6/view?usp=sharing
 
 ## Members
 
